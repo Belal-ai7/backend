@@ -1,6 +1,6 @@
 package com.example.backend.states;
 
-public enum machinestate {
+public enum MachineState {
     Busy ,
     Ready
 }
