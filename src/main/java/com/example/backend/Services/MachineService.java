@@ -6,13 +6,13 @@ import org.springframework.stereotype.Service;
 
 import com.example.backend.models.Machine;
 import com.example.backend.models.Product;
-import com.example.backend.states.MachineState;
+
 
 @Service
 class MachineService {
     private final Random random =new Random() ;
     public void processProduct(Machine machine, Product product) throws InterruptedException {
-        machine.setState(MachineState.Busy);
+        machine.setReady(false);;
         machine.setColor(product.getColor());
         machine.setCurrentProduct(product);
         // Thread.sleep(machine.getServiceTime());
@@ -22,7 +22,8 @@ class MachineService {
         machine.getNext().get(selectQueue(machine)).add(product); 
         machine.setColor(machine.getDefaoultColor());
         machine.setCurrentProduct(null);
-        machine.setState(MachineState.Ready);
+        machine.setReady(true);
+        machine.notifyReady();
     }
 
     public int serviceTime() {
